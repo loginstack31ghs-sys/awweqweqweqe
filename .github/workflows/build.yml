@@ -1,0 +1,42 @@
+name: Build TabloPlugin
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Arrange Maven folders
+        run: |
+          mkdir -p src/main/java/com/tablo src/main/resources
+          [ -f TabloPlugin.java ] && cp TabloPlugin.java src/main/java/com/tablo/TabloPlugin.java
+          [ -f plugin.yml ] && cp plugin.yml src/main/resources/plugin.yml
+          [ -f pano.png ] && cp pano.png src/main/resources/pano.png
+          ls -la src/main/java/com/tablo src/main/resources
+
+      - name: Set up Java 21
+        uses: actions/setup-java@v4
+        with:
+          java-version: '21'
+          distribution: 'temurin'
+          cache: 'maven'
+
+      - name: Build JAR with Maven
+        run: mvn -B clean package
+
+      - name: Verify JAR contents
+        run: jar tf target/TabloPlugin-*.jar
+
+      - name: Upload compiled JAR
+        uses: actions/upload-artifact@v4
+        with:
+          name: TabloPlugin-1.21.11
+          path: target/TabloPlugin-*.jar
+          if-no-files-found: error
