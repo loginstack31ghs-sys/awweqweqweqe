@@ -1,0 +1,18 @@
+name: TabloPlugin
+version: 1.0.0
+main: com.tablo.TabloPlugin
+api-version: '1.21'
+author: TabloDev
+description: /tablo ile eline 15x6 SkiletCraft SkillPvP reklam panosu verir, köşesine sağ tıklayınca tek seferde kurar.
+
+commands:
+  tablo:
+    description: 15x6 SkiletCraft reklam panosu eşyası verir veya en yakın panoyu siler.
+    usage: /tablo [al|sil]
+    aliases: [pano, billboard]
+    permission: tablo.use
+
+permissions:
+  tablo.use:
+    description: /tablo komutunu kullanma izni.
+    default: op
